@@ -13,7 +13,7 @@ Every domain entity extends `BaseRecord` with shared fields: identity, lineage, 
 ## Install
 
 ```bash
-pnpm add @hearth/ember zod
+pnpm add @sssoman/ember zod
 ```
 
 ## Quick start
@@ -25,7 +25,7 @@ import {
   SCHEMA_VERSION,
   createBaseRecordDefaults,
   validateDocumentRecord,
-} from "@hearth/ember";
+} from "@sssoman/ember";
 
 const doc = {
   ...createBaseRecordDefaults({
@@ -78,7 +78,7 @@ if (result.success) {
 | `reminder_triggered` | Reminder fired |
 
 ```typescript
-import { EmberEventBus, createRecordCreatedEvent, EVENT_TYPE } from "@hearth/ember";
+import { EmberEventBus, createRecordCreatedEvent, EVENT_TYPE } from "@sssoman/ember";
 
 const bus = new EmberEventBus();
 bus.on(EVENT_TYPE.RECORD_CREATED, (e) => { /* … */ });
@@ -97,7 +97,7 @@ pnpm run generate:json-schema
 Programmatic access:
 
 ```typescript
-import { JSON_SCHEMA_REGISTRY, getJsonSchemaByName } from "@hearth/ember";
+import { JSON_SCHEMA_REGISTRY, getJsonSchemaByName } from "@sssoman/ember";
 
 const circle = getJsonSchemaByName("CircleRecord");
 ```
@@ -106,12 +106,12 @@ const circle = getJsonSchemaByName("CircleRecord");
 
 | Subpath | Contents |
 |---------|----------|
-| `@hearth/ember` | Full barrel |
-| `@hearth/ember/schemas` | Zod schemas |
-| `@hearth/ember/types` | TypeScript types |
-| `@hearth/ember/validators` | Parse helpers |
-| `@hearth/ember/events` | Event model |
-| `@hearth/ember/constants` | Enums and version pins |
+| `@sssoman/ember` | Full barrel |
+| `@sssoman/ember/schemas` | Zod schemas |
+| `@sssoman/ember/types` | TypeScript types |
+| `@sssoman/ember/validators` | Parse helpers |
+| `@sssoman/ember/events` | Event model |
+| `@sssoman/ember/constants` | Enums and version pins |
 
 ## Development
 
@@ -121,6 +121,10 @@ pnpm run typecheck
 pnpm run build
 pnpm exec tsx examples/basic-usage.ts
 ```
+
+## Publishing
+
+See [docs/publishing.md](docs/publishing.md) for publishing `@sssoman/ember` under the **sssoman** npm organization.
 
 ## License
 

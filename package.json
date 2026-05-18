@@ -1,7 +1,12 @@
 {
-  "name": "@hearth/ember",
+  "name": "@sssoman/ember",
   "version": "0.1.0",
   "description": "Canonical schema and domain layer for the Hearth local-first encrypted records ecosystem",
+  "author": "sarweshsoman",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -40,7 +45,9 @@
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit",
     "generate:json-schema": "tsx scripts/generate-json-schema.ts",
-    "prepublishOnly": "pnpm run clean && pnpm run build"
+    "prepack": "pnpm run build",
+    "prepublishOnly": "pnpm run typecheck && pnpm run build",
+    "pack:check": "npm pack --dry-run"
   },
   "keywords": [
     "hearth",
